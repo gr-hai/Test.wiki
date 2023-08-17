@@ -1,6 +1,12 @@
+# Create enquete (MO's enquete = MC's quota) for MC Overview
+- The diagram below corresponds to the flow for JointDSyncNetDevShell.php file (to be created)
+
+# Overall Design
+
 ```mermaid
 flowchart TB
     Start((Start))-->|params: companyId|A("1. Get all tasks (task_status < 90) by companyId from MC \n $this->JointDTask->getQueueTasks();")
+    A<-.->tb0[(joint_d_tasks)] 
     A -->foreach1
         subgraph foreach1["2. process each $task"]
             direction TB
