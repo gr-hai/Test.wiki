@@ -1,4 +1,5 @@
 # Create enquete (MO's enquete = MC's quota) for MC Overview
+
 - The diagram below corresponds to the flow for JointDSyncNetDevShell.php file (to be created)
 
 # Overall Design
@@ -28,10 +29,10 @@ flowchart TB
                 subgraph G1[5.4 createEnquete]
                     cE[create Enquete]-.->net_dev_api["net_dev_api"]
                 end 
-                G1 --> H{"5.5 create enquete success?"}
-                H --> |success| H1["5.5.1 Update JointDTask status to TASK_STATUS_COMPLETE"]
+                G1 --> H["5.5 check Result and set successFlag by createEnqueteResult"]
+                H --> |successFlag=true| H1["5.5.1 Update JointDTask status by taskStatus"]
                 H1<-.->tb6[(joint_d_tasks)] 
-                H --> |failure| H2["5.5.2 Update JointDTask status to TASK_STATUS_ADD_QUOTA"]      
+                H --> |successFlag=false| H2["5.5.2 Update JointDTask status to TASK_STATUS_ADD_QUOTA"]      
                 H2<-.->tb7[(joint_d_tasks)]
             end
             CR-->F[6. End ForEach]
